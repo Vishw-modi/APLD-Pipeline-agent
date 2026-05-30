@@ -1,0 +1,36 @@
+APLD Agentic AI Demo - IT Stack Summary
+
+1. Frontend
+Folder: my-app
+Framework: Next.js 16.2.6
+Core libraries: React 19.2.4, Recharts 3.8.1, Framer Motion 12.38.0, Lucide React 1.14.0
+Styling/tooling: Tailwind CSS 4, TypeScript 5, ESLint 9
+Default dev app: http://localhost:3000
+
+2. Chat/Rules Backend
+Folder: Backend
+Runtime: Node.js (ES modules)
+Core libraries: Express 4.21.2, @google/genai 1.0.0, cors 2.8.5, dotenv 16.4.7
+Default port: 4000
+APIs:
+- POST /api/chat - Generates the initial AI-driven business rules from the user's analysis request
+- POST /api/refine - Refines or updates the current business rules based on user follow-up edits
+- GET /api/health - Basic service health check
+AI model default: gemini-2.5-flash-lite
+
+3. Analysis Backend
+Folder: apld-analysis-backend
+Runtime: Python / FastAPI
+Core libraries: FastAPI, Uvicorn, google-genai, pandas, numpy, matplotlib, pydantic, python-dotenv
+Default port: 5000
+APIs:
+- GET /api/health - Basic service health check
+- GET /api/datasets - Lists available datasets and their metadata
+- GET /api/datasets/{name} - Returns metadata/details for one dataset
+- POST /api/analyze - Runs the finalized analysis using Gemini-generated pandas code and returns table/chart outputs
+- /outputs - Serves generated CSVs and chart/image files
+AI model default: gemini-2.5-flash
+
+4. Data / Flow
+Frontend (my-app) -> Node backend (rule generation/refinement, port 4000) -> Python analysis backend (analysis execution, port 5000)
+Primary AI provider: Google Gemini via @google/genai / google-genai
